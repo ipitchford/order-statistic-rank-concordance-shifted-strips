@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; seven runs under python -O; output comparison; negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Install pinned packages
+        run: python3 -m pip install -r requirements.txt
+      - name: Run every script in a fresh copy and compare with the shipped outputs
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/out"; cp -R code "$D/"; cd "$D"
+          python3 -I -c 'import sys, sympy, mpmath; print(sys.version, sympy.__version__, mpmath.__version__)'
+          set -e
+          P="python3 -I -B -O"
+          $P code/verify.py > out/verify.txt
+          $P code/asymptotic_checks.py > out/asymptotic_checks.txt
+          $P code/fixedshift_checks.py > out/fixedshift_checks.txt
+          $P code/boundary_constants.py > out/boundary_constants.txt
+          $P code/extension_checks.py > out/extension_checks.txt
+          $P code/strip_counts.py 4 50 > out/strip_counts_4_50.txt
+          $P code/strip_counts.py 5 50 > out/strip_counts_5_50.txt
+          # Exact outputs: byte for byte.
+          for f in verify.txt asymptotic_checks.txt fixedshift_checks.txt boundary_constants.txt strip_counts_4_50.txt strip_counts_5_50.txt; do cmp "out/$f" "$GITHUB_WORKSPACE/results/$f"; done
+          # extension_checks.txt: exact apart from the three mpmath lines of the Theorem 6.3 check (declared tolerance 1e-4).
+          python3 -I - "out/extension_checks.txt" "$GITHUB_WORKSPACE/results/extension_checks.txt" <<'PY'
+          import re, sys
+          a, b = (open(p).read().splitlines() for p in sys.argv[1:3])
+          num = re.compile(r"-?\d+\.\d+(?:e-?\d+)?")
+          ok = len(a) == len(b)
+          for x, y in zip(a, b):
+              if "n(g/leading - 1)" in x:
+                  xs, ys = num.findall(x), num.findall(y)
+                  ok = ok and num.sub("#", x) == num.sub("#", y) and len(xs) == len(ys) and all(abs(float(u) - float(v)) <= 1e-4 for u, v in zip(xs, ys))
+              else:
+                  ok = ok and x == y
+          print("extension_checks.txt matches (mpmath lines within 1e-4)" if ok else "extension_checks.txt differs"); sys.exit(0 if ok else 1)
+          PY
+          echo "all outputs match"
+      - name: Negative control (changed boundary constant must fail under python -O)
+        run: |
+          N="$RUNNER_TEMP/neg"; mkdir -p "$N"; cp -R code "$N/"; cd "$N"
+          sed -i 's/(Fraction(7, 72), Fraction(1, 12))/(Fraction(7, 71), Fraction(1, 12))/' code/boundary_constants.py
+          grep -q 'Fraction(7, 71), Fraction(1, 12))' code/boundary_constants.py
+          if python3 -I -B -O code/boundary_constants.py > out.txt 2>&1; then echo "changed constant not detected"; exit 1; fi
+          grep "FAILED" out.txt; echo "negative control detected"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Rank concordance of order statistics and the enumeration of shifted strips"
+abstract: "Unrefereed research candidate. For any two order statistics of an independent sample from a continuous distribution, the gap 3tau - 2rho between Kendall's tau and Spearman's rho equals the probability that three independent samples have pairwise disjoint intervals between consecutive ranks; hence it is positive and strictly decreases as the rank interval widens, answering both of Y.-P. Chen's questions in strict form. For the sample minimum and maximum the same quantity counts standard Young tableaux of truncated shifted strips: rational-diagonal generating functions (so OEIS A181198 and A181199 are D-finite), a two-term asymptotic expansion proving Kotesovec's conjectured five-row asymptotic, and fixed row offsets. rho/tau for the extremes increases strictly to 3/2."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24724638"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24724638"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24724637"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/order-statistic-rank-concordance-shifted-strips"
+url: "https://evidencepress.org/releases/order-statistic-rank-concordance-shifted-strips/"
+license: CC0-1.0
+keywords:
+  - Kendall's tau
+  - Spearman's rho
+  - order statistics
+  - total positivity
+  - shifted Young tableaux
+  - D-finite
+preferred-citation:
+  type: article
+  title: "Rank concordance of order statistics and the enumeration of shifted strips"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24724638"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

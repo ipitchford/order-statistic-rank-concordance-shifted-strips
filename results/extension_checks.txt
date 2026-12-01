@@ -1,0 +1,10 @@
+Sylvester identity det[a_ij - a_i3 a_3j]_{i,j<=2} = det A (a_33 = 1): 200 exact cases.
+Grid example: 2x2 minors [4, 8, 10, 12, 14, 22] > 0, det H = -4, tau = 172/1681, rho = 10590/68921, 3tau-2rho = -24/68921, rho/tau = 1.5017
+Bordered 3x3 minors of the order-statistic cdf: 2646 exact evaluations over 6 rank pairs, all >= 0 (smallest 0.000e+00).
+m=3: n(4^M g/f - 1) at n=25,50,100,200: 6.673416, 6.325599, 6.160118, 6.079401; predicted limit 6
+m=4: n(4^M g/f - 1) at n=25,50,100,200: 20.048477, 17.298431, 16.098016, 15.536812; predicted limit 15
+m=5: n(4^M g/f - 1) at n=25,50,100,200: 55.759388, 40.456837, 34.739122, 32.259290; predicted limit 30
+m=3: n(g/leading - 1) at n=50,100,200: 1.825317, 1.801313, 1.789487; Richardson 1.77766; predicted (m^2-1)^2/(12m) = 16/9
+m=4: n(g/leading - 1) at n=50,100,200: 4.968967, 4.825259, 4.755651; Richardson 4.68604; predicted (m^2-1)^2/(12m) = 75/16
+m=5: n(g/leading - 1) at n=50,100,200: 10.73386, 10.14448, 9.866868; Richardson 9.58925; predicted (m^2-1)^2/(12m) = 48/5
+Kauers-Koutschan conjectured A181198 recurrence holds for a(1..40) and their closed form for 2 <= n <= 40; conjectured A181199 recurrence holds for a(1..30). Evidence only.

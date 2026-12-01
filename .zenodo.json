@@ -1,0 +1,90 @@
+{
+ "title": "Rank concordance of order statistics and the enumeration of shifted strips",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Kendall's &tau; and Spearman's &rho; are the two standard rank correlations, and for most dependent pairs met in practice &rho; is close to 3&tau;/2. In 2005 Y.-P. Chen asked whether 3&tau; &ge; 2&rho; holds for every pair of order statistics X<sub>(i)</sub>, X<sub>(j)</sub> of an independent sample from a continuous distribution, and whether the gap 3&tau; &minus; 2&rho; shrinks as the rank interval [i, j] widens. Daniels (1950) showed that 3&tau; &minus; 2&rho; is the excess of even over odd triples; Schmitz (2004) found exact &tau; and &rho; for the sample minimum and maximum; Li and Li (2007) proved that their ratio tends to 3/2; Fredricks and Nelsen (2007) gave a general sufficient condition for 3&tau; &ge; 2&rho;.</p><p><strong>Results.</strong> (1) Both of Chen's questions are answered in strict form: the gap is positive and strictly decreases under every proper enlargement of the rank interval, so the extremes give the unique smallest gap. (2) The gap equals the probability that three independent uniform samples have pairwise disjoint intervals between consecutive ranks in [i, j]; a sign-reversing involution proves the analogous identity for any number of samples. (3) The weak inequality also follows from the Fredricks&ndash;Nelsen condition with total positivity; any density totally positive of order three gives 3&tau; &ge; 2&rho;, while order two does not (explicit 3&times;3 grid example with 3&tau; &minus; 2&rho; = &minus;24/41<sup>3</sup>). (4) For the minimum and maximum the same signed probability counts standard Young tableaux of truncated shifted strips: for every fixed number of rows the generating function is the diagonal of a rational series, so OEIS A181198 and A181199 (listed as open by Kauers and Koutschan) are D-finite; a two-term asymptotic expansion proves Kot&#283;&scaron;ovec's conjectured five-row asymptotic 9&radic;5&middot;5<sup>5n</sup>/(2<sup>17</sup>&pi;<sup>2</sup>n<sup>12</sup>); rows with arbitrary fixed offsets are also treated. (5) For the extremes, &rho;/&tau; increases strictly to 3/2.</p><p><strong>Limits.</strong> The weak inequality is not new in substance (Fredricks&ndash;Nelsen plus total positivity). D-finiteness is an existence statement: the specific recurrences conjectured by Kauers and Koutschan are checked only on the first 40 (A181198) and 30 (A181199) terms, not proved. The asymptotics are for a fixed number of rows and fixed offsets. The identities are population identities for independent samples from one continuous distribution.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF), six Python scripts (exact rational and integer arithmetic with SymPy; one mpmath check) with their outputs, two OEIS excerpts (CC BY-SA 4.0), the bibliography, a machine-readable index, a research-gate record, a review summary, a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with computational checks. Internal AI-assisted review only: a combined Claude review in five roles, clean replays, one revision round with extensions, and a verification re-review with a proof audit of all new and rewritten proofs. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT; OEIS excerpts CC BY-SA 4.0.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "Kendall's tau",
+  "Spearman's rho",
+  "order statistics",
+  "rank correlation",
+  "copula",
+  "total positivity",
+  "shifted Young tableaux",
+  "D-finite",
+  "rational diagonal",
+  "asymptotic enumeration"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, results and records are CC0-1.0; code/data/A18119*_conjectured_recurrence.txt are OEIS excerpts under CC BY-SA 4.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/order-statistic-rank-concordance-shifted-strips/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/order-statistic-rank-concordance-shifted-strips/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1016/j.jmva.2004.03.004",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.ejc.2022.103599",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jspi.2006.07.003",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1111/j.2517-6161.1950.tb00054.x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jspi.2006.06.045",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jspi.2005.08.048",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/0021-8693(88)90166-4",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/s0378-3758(03)00143-5",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.37236/6466",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2605.29520",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

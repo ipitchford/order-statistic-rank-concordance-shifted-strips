@@ -1,0 +1,21 @@
+Verified Sun and Chen recurrences, the induction sign and the general relative coefficient.
+(m,a,b)=(2,1,2), C=3/4, expected correction 1
+  n= 40 effective coefficient 1.0323853
+  n= 80 effective coefficient 1.0159035
+  n=160 effective coefficient 1.0078815
+  n=320 effective coefficient 1.0039234
+(m,a,b)=(3,1,2), C=9/16, expected correction 7/2
+  n= 40 effective coefficient 3.7418646
+  n= 80 effective coefficient 3.6174090
+  n=160 effective coefficient 3.5578572
+  n=320 effective coefficient 3.5287208
+(m,a,b)=(2,2,3), C=45/32, expected correction 2
+  n= 40 effective coefficient 2.1295929
+  n= 80 effective coefficient 2.0625241
+  n=160 effective coefficient 2.0307255
+  n=320 effective coefficient 2.0152323
+(m,a,b)=(3,2,3), C=405/128, expected correction 13/2
+  n= 40 effective coefficient 7.3740651
+  n= 80 effective coefficient 6.9126195
+  n=160 effective coefficient 6.7006708
+  n=320 effective coefficient 6.5989789

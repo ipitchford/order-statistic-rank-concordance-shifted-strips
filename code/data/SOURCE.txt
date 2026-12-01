@@ -1,0 +1,6 @@
+The two files in this folder are verbatim excerpts of conjectured recurrences
+contributed by Christoph Koutschan (26 and 27 February 2023) to the On-Line
+Encyclopedia of Integer Sequences, entries A181198 and A181199
+(https://oeis.org/A181198, https://oeis.org/A181199). OEIS content is licensed
+under CC BY-SA 4.0 (https://oeis.org/LICENSE); these excerpts keep that licence
+and attribution. They are used only to test the conjectures on exact counts.

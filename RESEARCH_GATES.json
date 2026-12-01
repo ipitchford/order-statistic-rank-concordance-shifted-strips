@@ -1,0 +1,363 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches of the internal AI-assisted review and source retrieval (25 November 2026), refs.bib, REVIEW_SUMMARY.md and the paper (Sections 1 and 9). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "For order statistics X(i), X(j): 3tau - 2rho equals the probability that three independent samples have pairwise disjoint intervals between consecutive ranks in [i,j]; the m-sample analogue for every m",
+   "unit": "statement",
+   "paperLocation": "Theorem 2.3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Daniels 1950 (3tau - 2rho as excess of even over odd triples); Sun 2017 (strip counts through nested order statistics)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "Daniels identity credited as Lemma 2.1; the event identity is new within the searches"
+  },
+  {
+   "claim": "Chen's questions in strict form: G_ij > 0 and G strictly decreases under proper enlargement of [i,j]; (1,n) unique minimiser",
+   "unit": "statement",
+   "paperLocation": "Theorem A(a)-(b)",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Fredricks-Nelsen 2007 sufficient condition (implies the weak inequality via total positivity, Remark 3.2); Chen 2005 slides and Chen 2007 (questions)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "weak inequality follows from Fredricks-Nelsen plus total positivity and is stated as such; strictness and nesting new within the searches"
+  },
+  {
+   "claim": "TP3 density gives 3tau >= 2rho; TP2 does not (3x3 grid example, 3tau - 2rho = -24/41^3)",
+   "unit": "statement",
+   "paperLocation": "Propositions 3.1, 3.3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Fredricks-Nelsen 2007; Hutchinson-Lai inequality as recorded by Fredricks-Nelsen",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "general TP fact recorded; novelty of the TP2 example claimed only within the searches"
+  },
+  {
+   "claim": "rho_1n/tau_1n = 3/2 - 3/(16n^2) - 9/(32n^3) + O(n^-4), and the ratio increases strictly in n",
+   "unit": "statement",
+   "paperLocation": "Corollary 4.3, Theorem 5.1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Schmitz 2004 (limit observed numerically), Li-Li 2007 (limit proved), Chen 2007 (alternative proof, bounds, recurrence)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the limit is credited; rate and strict monotonicity new within the searches"
+  },
+  {
+   "claim": "Rational-diagonal generating function for shifted-strip tableaux with any fixed number of rows; A181198 and A181199 D-finite",
+   "unit": "statement",
+   "paperLocation": "Theorem 6.2",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Kauers-Koutschan 2023 list both as open; Lipshitz 1988 (diagonals of D-finite series are D-finite)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "existence of recurrences only; the specific conjectured recurrences are not certified"
+  },
+  {
+   "claim": "Two-term asymptotic for g_{m,n}; proves Kotesovec's conjectured five-row asymptotic",
+   "unit": "statement",
+   "paperLocation": "Theorem 6.3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Kotesovec OEIS entries (A181197 leading term recorded; A181199 conjectured)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": ""
+  },
+  {
+   "claim": "Arbitrary fixed nondecreasing offsets: rational diagonal and n^-M decay with a positive rational constant",
+   "unit": "statement",
+   "paperLocation": "Theorems 7.1, 7.2",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Chan 2023 and Dal Zovo 2026 (related periodic and shifted shapes)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": ""
+  },
+  {
+   "claim": "Method: sign-reversing involution on pooled label words (swap the tails of two samples at the first overlap) turning a signed rank-correlation functional into a probability and a tableau count",
+   "unit": "method",
+   "paperLocation": "Theorem 2.3 proof, Lemma 6.1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "web search, arXiv API, Semantic Scholar citation lists (Chen 2007, Li-Li 2007, Avérous-Genest-Kochar 2005, Sun 2017, Kauers-Koutschan 2023, Chan 2023), the Evidence Press corpus",
+     "query": "Chen conjecture order statistics 3tau >= 2rho; Spearman Kendall order statistics; Hutchinson-Lai; truncated shifted strips; A181198 A181199 D-finite or recurrence proofs 2023-2026; works citing Chen 2007 and Li-Li 2007"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Chen 2005 slides, Chen 2007 (author preprint), Fredricks-Nelsen 2007 (author draft), Avérous-Genest-Kochar 2005, Schmitz 2004, Li-Li 2007, Daniels 1950, Sun 2017, Kauers-Koutschan 2023, OEIS A181197-9, Lipshitz 1988, Karlin-McGregor 1959, DLMF 5.14.5, Chan (arXiv 1803.05594), Dal Zovo (arXiv 2605.29520)",
+     "query": "exact statement and scope of each cited result and conjecture; which results are credited to whom"
+    }
+   ],
+   "closestPriorWork": "Karlin-McGregor 1959 (coincidence probabilities, the classical non-crossing swap)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "Karlin-McGregor style switching credited; its use for rank-correlation functionals of order statistics found nowhere in the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Chen, Y.-P., seminar slides, Portland State University, 17 November 2005",
+   "usedFor": "the two questions",
+   "readWhat": "all slides",
+   "evidenceLocator": "https://web.pdx.edu/~fountair/seminar/Nov17Chen.pdf",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Chen, Y.-P., J. Statist. Plann. Inference 137(7) (2007) 2165-2171 (author preprint of 29 December 2005)",
+   "usedFor": "question restated; alternative proof, bounds, recurrence",
+   "readWhat": "whole author preprint (published version not obtained; no theorem numbers cited)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jspi.2006.07.003",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Fredricks, G. A. and Nelsen, R. B., J. Statist. Plann. Inference 137(7) (2007) 2143-2150 (author draft of 23 February 2006)",
+   "usedFor": "sufficient condition; Hutchinson-Lai wording",
+   "readWhat": "whole author draft (published version not obtained; no theorem numbers cited)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jspi.2006.06.045",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Avérous, J., Genest, C. and Kochar, S. C., J. Multivariate Anal. 94(1) (2005) 159-171",
+   "usedFor": "tau formula for all pairs; ordering",
+   "readWhat": "whole paper",
+   "evidenceLocator": "https://doi.org/10.1016/j.jmva.2004.03.004",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Schmitz, V., J. Statist. Plann. Inference 123(1) (2004) 41-47",
+   "usedFor": "copula of the extremes; tau_1n, rho_1n; bounds; numerical 3/2",
+   "readWhat": "whole paper (supplied by the owner)",
+   "evidenceLocator": "https://doi.org/10.1016/S0378-3758(03)00143-5",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Li, X. and Li, Z., J. Statist. Plann. Inference 137(1) (2007) 359-361",
+   "usedFor": "proof of the 3/2 limit",
+   "readWhat": "whole paper (supplied by the owner)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jspi.2005.08.048",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Daniels, H. E., J. Roy. Statist. Soc. Ser. B 12(2) (1950) 171-181",
+   "usedFor": "Lemma 2.1",
+   "readWhat": "Section 2 (supplied by the owner)",
+   "evidenceLocator": "https://doi.org/10.1111/j.2517-6161.1950.tb00054.x",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Sun, P., Electron. J. Combin. 24(2) (2017) P2.41",
+   "usedFor": "truncated shifted strips; Proposition 1; Theorem 5 recurrence",
+   "readWhat": "whole paper",
+   "evidenceLocator": "https://doi.org/10.37236/6466",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Kauers, M. and Koutschan, C., J. Integer Seq. 26 (2023) Article 23.4.5",
+   "usedFor": "Table 1 status of A181198-9; conjectured recurrences",
+   "readWhat": "whole paper",
+   "evidenceLocator": "https://cs.uwaterloo.ca/journals/JIS/VOL26/Koutschan/kout4.pdf",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "OEIS A181197, A181198, A181199",
+   "usedFor": "counts; Kotesovec asymptotics; conjectured recurrences",
+   "readWhat": "entries",
+   "evidenceLocator": "https://oeis.org/A181199",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Lipshitz, L., J. Algebra 113(2) (1988) 373-378",
+   "usedFor": "Theorem 1 (diagonals of D-finite series)",
+   "readWhat": "whole paper (supplied by the owner)",
+   "evidenceLocator": "https://doi.org/10.1016/0021-8693(88)90166-4",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Karlin, S. and McGregor, J., Pacific J. Math. 9(4) (1959) 1141-1164",
+   "usedFor": "coincidence probabilities",
+   "readWhat": "whole paper",
+   "evidenceLocator": "https://msp.org/pjm/1959/9-4/pjm-v9-n4-p13-s.pdf",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "NIST DLMF Eq. 5.14.5",
+   "usedFor": "Selberg-type integral",
+   "readWhat": "the equation",
+   "evidenceLocator": "https://dlmf.nist.gov/5.14.E5",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Chan, B. T., European J. Combin. 107 (2023) 103599; arXiv:1803.05594",
+   "usedFor": "related shapes",
+   "readWhat": "whole preprint",
+   "evidenceLocator": "https://doi.org/10.1016/j.ejc.2022.103599",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Dal Zovo, L. V., arXiv:2605.29520 (2026)",
+   "usedFor": "related shapes",
+   "readWhat": "whole preprint",
+   "evidenceLocator": "https://arxiv.org/abs/2605.29520",
+   "date": "2026-11-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The specific Kauers-Koutschan recurrences for A181198 and A181199 are not certified",
+   "closingQuestion": "Does creative telescoping on the double sums of Proposition 6.4 certify them?",
+   "triedOrSearched": "exact counts agree for 40 and 30 terms; a creative-telescoping package was not available in the environment",
+   "estimatedCost": "days with a CT package",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem 1 in Section 9; D-finiteness itself is proved",
+   "whyNotClosedNow": "open problem 1 in Section 9; D-finiteness itself is proved"
+  },
+  {
+   "limitation": "Weak inequality not new in substance",
+   "closingQuestion": "Is 3tau >= 2rho for order statistics already implied by known results?",
+   "triedOrSearched": "settled: Fredricks-Nelsen plus total positivity (Remark 3.2)",
+   "estimatedCost": "done",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Lower Hutchinson-Lai bound",
+   "closingQuestion": "Do order statistics satisfy rho >= -1 + sqrt(1 + 3tau)?",
+   "triedOrSearched": "only the weaker (3tau - tau^{3/2})/2 is proved",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem 2 in Section 9",
+   "whyNotClosedNow": "open problem 2 in Section 9"
+  },
+  {
+   "limitation": "Asymptotics for fixed m and fixed offsets only",
+   "closingQuestion": "Uniform asymptotics as m grows?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "open problem 3 in Section 9",
+   "whyNotClosedNow": "open problem 3 in Section 9"
+  },
+  {
+   "limitation": "Published versions of Chen 2007 and Fredricks-Nelsen 2007 not read",
+   "closingQuestion": "Could the published texts change an attribution?",
+   "triedOrSearched": "author versions read; no theorem numbers cited from either",
+   "estimatedCost": "library access",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "publisher copies returned 403; citations rely only on content present in the author versions",
+   "whyNotClosedNow": "publisher copies returned 403; citations rely only on content present in the author versions"
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit check(); negative control exits 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "web, arXiv and Semantic Scholar searches; all load-bearing sources read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "settle the Fredricks-Nelsen route",
+   "general total-positivity statement",
+   "second-order term of the strip counts",
+   "certify the Kauers-Koutschan recurrences",
+   "derive the 1/n coefficient"
+  ],
+  "actions": [
+   "done: Remark 3.2",
+   "done: Propositions 3.1 and 3.3",
+   "done: Theorem 6.3",
+   "not landed: no creative-telescoping package available; evidence on 40 and 30 terms",
+   "done: Appendix A"
+  ]
+ }
+}

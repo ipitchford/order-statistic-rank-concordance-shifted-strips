@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,tikz}
+\usepackage[margin=26mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Rank concordance of order statistics and the enumeration of shifted strips}, pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Rank concordance of order statistics\\and the enumeration of shifted strips}
+\author{Anonymous}
+\date{25 November 2026\\ DOI \href{https://doi.org/10.5281/zenodo.24724638}{10.5281/zenodo.24724638}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kendall's $\tau$ and Spearman's $\rho$ are the two standard rank correlations, and for most dependent pairs met in practice $\rho$ is close to $\tfrac32\tau$. In 2005 Y.-P.~Chen asked whether $3\tau\ge2\rho$ holds for every pair of order statistics $X_{(i)},X_{(j)}$ of an independent sample from a continuous distribution, and whether the gap $3\tau-2\rho$ shrinks as the rank interval $[i,j]$ widens. We answer both questions in strict form: the gap is positive, and it strictly decreases under every proper enlargement of the rank interval. The proof identifies the gap with the probability that three independent samples have pairwise disjoint intervals between each pair of consecutive ranks in $[i,j]$; a sign-reversing involution proves the analogous identity for any number of samples. We also note that the weak inequality follows from a sufficient condition of Fredricks and Nelsen together with total positivity, and that any absolutely continuous pair with a density that is totally positive of order three satisfies $3\tau\ge2\rho$, while order two does not suffice. For the sample minimum and maximum the same signed probability counts standard Young tableaux of truncated shifted strips. This yields, for every fixed number of rows, a rational-diagonal generating function, hence D-finiteness of OEIS A181198 and A181199 (recorded as open by Kauers and Koutschan), a two-term asymptotic expansion that proves Kot\v{e}\v{s}ovec's conjectured five-row asymptotic, and an extension to arbitrary fixed row offsets with a positive rational leading constant. Finally, the ratio $\rho/\tau$ for the extremes increases strictly to $3/2$.
+\end{abstract}
+
+\section{Introduction}
+This section explains the problem, what was known, what this paper adds, and how the paper is organised.
+
+\subsection{The question}
+Kendall's tau and Spearman's rho measure how strongly two variables move together using ranks alone. For a pair $(X,Y)$ with continuous marginal distribution functions $F_X$ and $F_Y$, Kendall's $\tau$ is the probability that two independent copies of the pair are ordered the same way in both coordinates minus the probability that they are ordered oppositely, and Spearman's $\rho$ is the ordinary correlation of $F_X(X)$ and $F_Y(Y)$. Both are population quantities; their sample versions are the familiar rank statistics. For most dependent pairs that arise in practice $\rho$ is roughly one and a half times $\tau$, and much work has gone into explaining when $2\rho$ lies below $3\tau$ and when above \cite{fn}. Daniels showed that $3\tau-2\rho$ is the population excess of ``even'' over ``odd'' triples of observations, so that $|3\tau-2\rho|\le1$ always \cite{daniels}.
+
+Order statistics give a natural test case. Let $X_{(1)}<\cdots<X_{(n)}$ be the order statistics of $n\ge2$ independent draws from a common continuous distribution, and write $\tau_{ij}$ and $\rho_{ij}$ for the population Kendall and Spearman correlations of $X_{(i)}$ and $X_{(j)}$, $1\le i<j\le n$. These depend on $n,i,j$ but not on the parent distribution, because ranks are unchanged by the increasing map $x\mapsto F(x)$. For the sample minimum and maximum, Schmitz's numerical table suggested that $\rho_{1n}/\tau_{1n}\to3/2$, which he noted was not yet proven \cite{schmitz}; this became known as Schmitz's conjecture \cite{lili}. In a seminar in 2005 Chen asked two further questions \cite{slides}:
+\begin{enumerate}
+\item Does $3\tau_{ij}\ge2\rho_{ij}$ hold for every pair of order statistics?
+\item Does the gap $G_{ij}=3\tau_{ij}-2\rho_{ij}$ decrease as the rank interval $[i,j]$ is enlarged, so that the extremes $(1,n)$ give the smallest gap?
+\end{enumerate}
+The first question reappears in the introduction of Chen's article \cite{chen}; the second, phrased through an equivalent quantity $V_{ij}=(G_{ij}+3)/12$, is stated on slides~5 and~8 of the seminar.
+
+\subsection{What was known}
+Schmitz derived the copula of the sample minimum and maximum, computed $\tau_{1n}=1/(2n-1)$ and an exact formula for $\rho_{1n}$, and proved $\tau_{1n}\le\rho_{1n}\le3\tau_{1n}$ \cite{schmitz}; and Av\'erous, Genest and Kochar gave a formula for $\tau_{ij}$ for all pairs, together with an ordering showing that dependence weakens as ranks separate \cite{agk}. Li and Li proved Schmitz's limit $\rho_{1n}/\tau_{1n}\to3/2$ \cite{lili}, and Chen gave an alternative proof together with formulas, a recurrence and bounds for the extreme pair \cite{chen}. Fredricks and Nelsen gave a sufficient condition for $3\tau\ge2\rho$ for a general absolutely continuous copula \cite{fn}; they did not apply it to order statistics. We did not find a proof of either of Chen's questions for general pairs in the literature we searched.
+
+On the combinatorial side, Sun \cite{sun} studied standard Young tableaux of \emph{truncated shifted strips} (defined in Section~\ref{sec:strips}). He expressed the counts through nested distributions of groups of independent uniform order statistics and as volumes of order polytopes, and for three rows he obtained an explicit recurrence. The three-, four- and five-row counts are the OEIS sequences A181197, A181198 and A181199 \cite{oeis}. In their survey of D-finite and possibly D-finite OEIS sequences, Kauers and Koutschan list A181198 and A181199 as open even for D-finiteness, and record conjectured recurrences of orders two and three \cite{kk}. Kot\v{e}\v{s}ovec recorded the leading asymptotic of the three-row sequence and conjectured that of the five-row sequence in the OEIS \cite{oeis}.
+
+\subsection{Main results}
+Our first theorem answers Chen's questions. Section~\ref{sec:event} defines the events $E_m(i,j)$ used in part~(a).
+
+\begin{theoremA}
+Let $1\le i<j\le n$.
+\begin{enumerate}
+\item[(a)] $G_{ij}=3\tau_{ij}-2\rho_{ij}$ equals the probability $\Prob(E_3(i,j))$ that three independent uniform samples of size $n$ have pairwise disjoint intervals between their $r$th and $(r+1)$st order statistics for every $r=i,\ldots,j-1$. In particular $G_{ij}>0$.
+\item[(b)] If $[i,j]$ is properly contained in $[i',j']\subseteq[1,n]$, then $G_{i'j'}<G_{ij}$. Hence the extremes $(1,n)$ are the unique minimiser of the gap.
+\item[(c)] $\dfrac{3\tau_{ij}-\tau_{ij}^{3/2}}2\le\rho_{ij}<\dfrac32\tau_{ij}$ and $\rho_{ij}\le2\tau_{ij}-\tau_{ij}^2$. The constant $3/2$ cannot be lowered uniformly in $n$.
+\item[(d)] For the extremes, $\rho_{1n}/\tau_{1n}$ increases strictly in $n$, and
+\[
+\frac{\rho_{1n}}{\tau_{1n}}=\frac32-\frac{3}{16n^2}-\frac{9}{32n^3}+O(n^{-4}).
+\]
+\end{enumerate}
+\end{theoremA}
+
+The weak inequality $G_{ij}\ge0$ is the least new part. Section~\ref{sec:tp} shows that it also follows from total positivity, either through a determinant formula or through the condition of Fredricks and Nelsen. That section also records a general fact: every absolutely continuous pair whose density is totally positive of order three satisfies $3\tau\ge2\rho$, while order two does not suffice. What is new in Theorem~A is the exact probabilistic identity, strictness, the nested monotonicity in Chen's second question, the quantitative bounds and part~(d).
+
+Our second theorem concerns $g_{m,n}$, the number of standard Young tableaux of the truncated shifted strip with $m$ rows of $n$ cells (Section~\ref{sec:strips}). Write $M=\binom m2$ and $\Phi_m=\prod_{r=0}^{m-1}r!$.
+
+\begin{theoremB}
+Fix $m\ge2$.
+\begin{enumerate}
+\item[(a)] $g_{m,n}=\dfrac{(mn)!}{m!\,(n!)^m}\,\Prob(E_m(1,n))$ for $n\ge2$.
+\item[(b)] $\sum_{n\ge2}g_{m,n}z^n$ is the complete diagonal of an explicit rational power series in $m$ variables. Hence $n\mapsto g_{m,n}$ satisfies a linear recurrence with polynomial coefficients; in particular A181198 and A181199 are D-finite.
+\item[(c)] As $n\to\infty$,
+\[
+g_{m,n}=\frac{\sqrt m\,\Phi_m}{(2\pi)^{(m-1)/2}\,4^{M}}\;m^{mn}\,n^{-(m^2-1)/2}\left[1+\frac{(m^2-1)^2}{12m\,n}+O_m(n^{-2})\right].
+\]
+For $m=5$ the leading term is Kot\v{e}\v{s}ovec's conjectured $9\sqrt5\,5^{5n}/(2^{17}\pi^2n^{12})$.
+\item[(d)] For rows with arbitrary fixed nondecreasing offsets, the counts again have a rational-diagonal generating function, and after normalisation by $(mn)!/(n!)^m$ they decay like a positive rational constant times $n^{-M}$.
+\end{enumerate}
+\end{theoremB}
+
+Part~(b) proves that recurrences exist; it does not certify the particular recurrences conjectured by Kauers and Koutschan. Exact counts agree with those recurrences for at least the first thirty terms (Section~\ref{sec:checks}).
+
+The bridge between the two theorems is that a single signed quantity, the mean sign of a random rank permutation, is at once a rank-correlation functional and a signed count of words, and the involution turns it into a positive probability.
+
+\subsection{Roadmap}
+Section~\ref{sec:event} defines the signed concordance functionals $B_m$, proves the event identity and derives parts (a)--(c) of Theorem~A. Section~\ref{sec:tp} gives the determinant formula and the total-positivity results, including the comparison with Fredricks and Nelsen and a counterexample of order two. Section~\ref{sec:opposite} proves a general asymptotic formula for ranks held at fixed distances from the two ends of the sample; Appendix~\ref{app:refined} derives its second-order term. Section~\ref{sec:ratio} proves the monotonicity in Theorem~A(d). Section~\ref{sec:strips} treats shifted strips and proves Theorem~B(a)--(c), and Section~\ref{sec:offsets} proves Theorem~B(d). Section~\ref{sec:checks} lists the computer checks, and Section~\ref{sec:open} states open problems.
+
+\section{The concordance gap as a probability}\label{sec:event}
+This section expresses $\tau$ and $3\tau-2\rho$ as mean signs of random permutations and proves that, for order statistics, these mean signs are probabilities of explicit events.
+
+\subsection{Signed concordance functionals}
+Let $(X,Y)$ have continuous marginals and let $m\ge2$. Take $m$ independent copies $(X_a,Y_a)$, $a=1,\ldots,m$, of the pair. Almost surely the $X_a$ are distinct and so are the $Y_a$, so there is a unique permutation $\pi$ of $\{1,\ldots,m\}$ that carries the increasing order of the $X$ coordinates to the increasing order of the $Y$ coordinates. Define
+\[
+B_m(X,Y)=\E\,\sgn(\pi)=\Prob(\pi\text{ even})-\Prob(\pi\text{ odd}).
+\]
+Write $B_m^{(n)}(i,j)$ when $(X,Y)=(X_{(i)},X_{(j)})$. For two copies, $\pi$ is the identity exactly when the copies are concordant, so $B_2=\tau$.
+
+\begin{lemma}[Daniels \cite{daniels}]\label{lem:three}
+For every pair with continuous marginals, $B_3=3\tau-2\rho$.
+\end{lemma}
+This is the population form of Daniels's identity $3nT-2(n+1)R=(n-2)U$ for sample coefficients, where $U$ is the excess of even over odd triples \cite[\S2]{daniels}. We include a short proof in the present notation.
+\begin{proof}
+For distinct reals $x_1,x_2,x_3$ put $s_{ab}(x)=\sgn(x_b-x_a)$. The sum $s_{12}+s_{23}+s_{31}$ equals the sign of the permutation that sorts $(x_1,x_2,x_3)$: it equals $1$ for an increasing triple and changes sign when two entries are swapped. Hence $\sgn\pi=(s_{12}+s_{23}+s_{31})(X)\cdot(s_{12}+s_{23}+s_{31})(Y)$. Expand the product. Each of the three diagonal terms $s_{ab}(X)s_{ab}(Y)$ has mean $\tau$. Each of the six off-diagonal terms involves two pairs sharing one index, for example $s_{12}(X)s_{23}(Y)$. Conditioning on the shared copy gives the mean $-\E[(2F_X(X)-1)(2F_Y(Y)-1)]=-\rho/3$, since $\rho=12\E[F_X(X)F_Y(Y)]-3$. Thus $B_3=3\tau-6\rho/3$.
+\end{proof}
+
+Since a mean sign lies in $[-1,1]$, Lemma~\ref{lem:three} gives Daniels's inequality $|3\tau-2\rho|\le1$.
+
+\subsection{The interval event}
+By the probability integral transform we may take the parent distribution to be uniform on $(0,1)$; this preserves all ranks almost surely. Take $m$ independent uniform samples of size $n$, labelled $a=1,\ldots,m$, and let $U_{a,1}<\cdots<U_{a,n}$ be the order statistics of sample~$a$. We call sample $a$ \emph{row $a$}.
+
+\begin{definition}
+For $1\le i<j\le n$, the event $E_m(i,j)$ holds when, for every $r=i,\ldots,j-1$, the $m$ closed intervals $[U_{1,r},U_{1,r+1}],\ldots,[U_{m,r},U_{m,r+1}]$ are pairwise disjoint.
+\end{definition}
+
+Figure~\ref{fig:event} shows the event for three rows. Ties between different coordinates have probability zero and are ignored.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=17mm,y=7mm]
+\draw[->,gray] (0,0)--(7.6,0) node[right]{\small value};
+\foreach \y/\lab/\pts in {3/1/{0.5,1.0,1.5,2.5},2/2/{0.8,2.0,3.0,4.5},1/3/{0.3,3.5,5.0,7.0}}{
+  \node[left] at (0,\y) {\small row \lab};
+  \foreach \p in \pts {\fill (\p,\y) circle (2.2pt);}
+}
+\draw[thick,gray!60] (0.5,3)--(1.0,3); \draw[thick,gray!60] (0.8,2)--(2.0,2); \draw[thick,gray!60] (0.3,1)--(3.5,1);
+\draw[very thick,orange] (1.0,3)--(1.5,3); \draw[very thick,orange] (2.0,2)--(3.0,2); \draw[very thick,orange] (3.5,1)--(5.0,1);
+\draw[very thick,violet] (1.5,3.15)--(2.5,3.15); \draw[very thick,violet] (3.0,2.15)--(4.5,2.15); \draw[very thick,violet] (5.0,1.15)--(7.0,1.15);
+\end{tikzpicture}
+\caption{Three rows of four order statistics ($n=4$). The event $E_3(2,4)$ asks that the three orange intervals (from rank 2 to rank 3) be pairwise disjoint as sets of values, and likewise the three violet intervals (from rank 3 to rank 4, drawn slightly raised). Both hold here, so the event occurs; the grey intervals (ranks 1 to 2) are not tested. Theorem~\ref{thm:event} says that the probability of this event equals $3\tau_{24}-2\rho_{24}$.}\label{fig:event}
+\end{figure}
+
+\begin{theorem}\label{thm:event}
+For every $m\ge2$ and $1\le i<j\le n$,
+\[
+B_m^{(n)}(i,j)=\Prob(E_m(i,j)).
+\]
+This probability is positive and strictly decreases under proper enlargement of the rank interval.
+\end{theorem}
+
+\begin{proof}
+Pool the $mn$ values and record only their row labels in increasing order of value. This gives a word with $n$ copies of each label, and all $(mn)!/(n!)^m$ such words are equally likely. Everything below depends only on the word, so we argue on words. The rank-$r$ order of the rows is the order in which the $r$th occurrences of the labels appear, and $\sgn\pi$ is the sign of the permutation from the rank-$i$ order to the rank-$j$ order.
+
+On $E_m(i,j)$ the row order is the same at every rank from $i$ to $j$, since disjoint intervals cannot cross. So $\sgn\pi=1$ there.
+
+Outside $E_m(i,j)$ let $r$ be the first failing step. Order the rows by their $r$th values. Disjointness at step $r$ holds exactly when each interval in this order ends before the next one starts. So there is a first consecutive pair $a,b$ in this order with $U_{a,r+1}>U_{b,r}$. Exchange the tails of rows $a$ and $b$ after their $r$th entries. Both new rows are still increasing, since the new row $a$ has $U_{a,r}<U_{b,r}<U_{b,r+1}$ and the new row $b$ has $U_{b,r}<U_{a,r+1}$. Each row still has $n$ entries. The map acts on words as a bijection, and it preserves the first $r$ occurrences of every label. Steps before $r$ involve only those entries, so $r$ is still the first failing step. The order of the $r$th values is unchanged. Every earlier consecutive pair still passes its test, since each test compares an interval end with the next start and these values are unchanged for the pairs before $(a,b)$. The pair $(a,b)$ still fails, because the new row $a$ ends its step-$r$ interval at $U_{b,r+1}>U_{b,r}$. So the same rule selects the same pair again, and the map is an involution without fixed points outside $E_m(i,j)$. It fixes the rank-$i$ order (as $i\le r$) and exchanges $a$ and $b$ in the rank-$j$ order (as $j\ge r+1$), so it reverses $\sgn\pi$. Paired words cancel, which proves the identity.
+
+Positivity follows by placing the entire rows in disjoint open subintervals of $(0,1)$. Enlarging the rank interval adds disjointness tests, so the probability cannot increase. For strictness under a right extension from $j$ to $j+1$, put the first $j$ values of each row in its own open subinterval of $(0,1/2)$, with these subintervals disjoint, and put all the remaining values in $(3/4,1)$, in any order. This has positive probability, passes every test through step $j-1$, and fails at step $j$ because all rows then have intervals containing $[1/2,3/4]$. Reflection $x\mapsto1-x$, which reverses ranks, handles a left extension.
+\end{proof}
+
+\subsection{Proof of Theorem A(a)--(c)}
+Lemma~\ref{lem:three} and Theorem~\ref{thm:event} with $m=3$ give parts (a) and (b) of Theorem~A. For part~(c) we use the structure of $E_3$. For two independent rows $A,B$ let $w(A,B)$ be the indicator that their step intervals are disjoint at every step $r=i,\ldots,j-1$. Disjointness of three rows is pairwise, so
+\[
+\tau_{ij}=\E\,w(A,B),\qquad G_{ij}=\E\,[w(A,B)\,w(B,C)\,w(C,A)]
+\]
+for independent rows $A,B,C$, by Theorem~\ref{thm:event} with $m=2,3$.
+
+\begin{lemma}\label{lem:bounds}
+$2\tau_{ij}^2-\tau_{ij}\le G_{ij}\le\tau_{ij}^{3/2}$.
+\end{lemma}
+\begin{proof}
+Write $w_{AB}=w(A,B)$ and $p(A)=\E_B\,w(A,B)$, the conditional probability given row $A$. Then $\E p(A)=\tau$ and, by independence, $\E[p(A)p(B)]=\tau^2$. Since $w$ is an indicator, $w^2=w$. By Cauchy--Schwarz in $C$, $\E_C[w_{BC}w_{CA}]\le\sqrt{p(A)p(B)}$. Applying Cauchy--Schwarz again over $(A,B)$,
+\[
+G\le\E\bigl[w_{AB}\sqrt{p(A)p(B)}\bigr]\le(\E w_{AB}^2)^{1/2}(\E[p(A)p(B)])^{1/2}=\tau^{1/2}\tau .
+\]
+For the lower bound use $w_{AC}w_{BC}\ge w_{AC}+w_{BC}-1$, valid for indicators. Multiplying by $w_{AB}$ and taking means gives $G\ge2\E[p(A)^2]-\tau\ge2\tau^2-\tau$, by Jensen's inequality.
+\end{proof}
+
+Substituting $G=3\tau-2\rho$ gives $\rho\ge(3\tau-\tau^{3/2})/2$ and $\rho\le2\tau-\tau^2$. Since $\tau\le1$, the lower bound is at least $\tau$, so it sharpens the inequality $\rho\ge\tau$ of Cap\'era\`a and Genest for positively dependent pairs, which applies to order statistics \cite{agk,fn}; the strict bound $\rho<3\tau/2$ is $G>0$. The bound $2\tau-\tau^2$ improves on $3\tau/2$ only when $\tau>1/2$, which happens for adjacent central ranks (for example $\tau_{34}=131/231$ at $n=6$). The constant $3/2$ cannot be lowered because $\rho_{1n}/\tau_{1n}\to3/2$ \cite{lili}; Corollary~\ref{cor:extremes} below gives an independent proof with the rate. Part~(d) is proved in Sections~\ref{sec:opposite} and~\ref{sec:ratio}.
+
+\section{Determinants and total positivity}\label{sec:tp}
+This section writes $B_m$ as an integral of a determinant. The formula explains why total positivity of order $m$ forces $B_m\ge0$, gives a second route to the weak form of Theorem~A, and shows that positivity of order two is not enough for $3\tau\ge2\rho$.
+
+A kernel $h(x,y)$ is \emph{totally positive of order $k$} (TP$_k$) if $\det[h(x_a,y_b)]_{a,b\le l}\ge0$ whenever $x_1<\cdots<x_l$, $y_1<\cdots<y_l$ and $l\le k$. Write $W=\{x_1<\cdots<x_m\}$.
+
+\begin{proposition}\label{prop:det}
+If $(X,Y)$ has joint density $h$, then
+\begin{equation}\label{det}
+ B_m(X,Y)=m!\int_{W\times W}\det[h(x_a,y_b)]_{a,b=1}^m\,d\mathbf{x}\,d\mathbf{y}.
+\end{equation}
+Consequently, if $h$ is TP$_m$ then $B_m\ge0$. In particular every absolutely continuous pair with a TP$_3$ density satisfies $3\tau\ge2\rho$.
+\end{proposition}
+\begin{proof}
+Relabel the $m$ copies so that their first coordinates increase; this accounts for the factor $m!$. Partition the possible second coordinates according to the permutation that sorts them and attach its sign. Summing over permutations produces the determinant. The last sentence is Lemma~\ref{lem:three}.
+\end{proof}
+
+For uniform order statistics the joint density of $(U_{(i)},U_{(j)})$ is a positive constant times $x^{i-1}(1-y)^{n-j}(y-x)^{j-i-1}\mathbf1_{0<x<y<1}$. After removing positive row and column factors, the kernel $(y-x)_+^{j-i-1}/(j-i-1)!$ is the $(j-i)$-fold convolution of $K(x,y)=\mathbf1_{x<y}$ on $(0,1)$. The minors of $K$ on increasing vectors are $0$ or $1$ (subtract successive rows of the staircase matrix), and the continuous Cauchy--Binet identity (expand both determinants and permute the integration variables) shows that convolution preserves nonnegative minors. So the order-statistic densities are TP$_m$ for every $m$, and \eqref{det} gives $B_m^{(n)}(i,j)\ge0$ for all $m$. This route gives only the weak inequality; Theorem~\ref{thm:event} adds strictness, the nesting and an explicit coupling between rank intervals. The use of signed sums to count nonintersecting configurations goes back to Karlin and McGregor \cite{km}.
+
+\begin{remark}[The Fredricks--Nelsen condition]\label{rem:fn}
+Fredricks and Nelsen proved that an absolutely continuous copula $C$ satisfies $3\tau\ge2\rho$ whenever $\partial^2\ln|C(u,v)-uv|/\partial u\,\partial v\ge0$ at all points with $C\ne uv$ \cite{fn}. Order-statistic copulas satisfy this condition, so the weak form of Chen's inequality was already available from their result. To see this, note that the distribution function $H(x,y)=\int_0^x\!\int_0^y h$ of a TP$_3$ density is TP$_3$, because integration against the TP$_\infty$ kernels $\mathbf1_{s\le x}$ and $\mathbf1_{t\le y}$ preserves total positivity (Cauchy--Binet again). An increasing change of each variable preserves total positivity, so the copula $C$ is TP$_3$. Now apply Sylvester's determinant identity with pivot $C(1,1)=1$: for $u_1<u_2<1$ and $v_1<v_2<1$, with $D(u,v)=C(u,v)-uv=C(u,v)C(1,1)-C(u,1)C(1,v)$,
+\[
+D(u_1,v_1)D(u_2,v_2)-D(u_1,v_2)D(u_2,v_1)=\det[C(x_a,y_b)]_{a,b=1}^3\ge0 ,
+\]
+where $(x_1,x_2,x_3)=(u_1,u_2,1)$ and $(y_1,y_2,y_3)=(v_1,v_2,1)$. Thus $D$ is TP$_2$. A TP$_2$ density makes the pair positively quadrant dependent, so $D\ge0$. Where $D>0$ and $D$ is twice continuously differentiable, the TP$_2$ property is equivalent to $\partial^2\ln D/\partial u\,\partial v\ge0$. For order statistics this holds off the null curve corresponding to $x=y$ (where the density of adjacent ranks jumps), and the argument of Fredricks and Nelsen integrates the condition, so it is needed only almost everywhere. The same argument applies to every pair with a TP$_3$ density and a piecewise smooth copula.
+\end{remark}
+
+Total positivity of order two does not suffice.
+
+\begin{proposition}\label{prop:tp2}
+There is a bivariate density that is TP$_2$ but has $3\tau-2\rho=-24/41^3<0$.
+\end{proposition}
+\begin{proof}
+Choose a cell $(a,b)$ of a $3\times3$ grid of equal squares in $(0,1)^2$ with probability proportional to the entries of
+\[
+Q=\begin{pmatrix}2&2&2\\2&4&6\\2&8&13\end{pmatrix},
+\]
+whose entries sum to $41$, and then sample uniformly within the cell. All nine ordered $2\times2$ minors of $Q$ are positive, and the density is TP$_2$. In \eqref{det} with $m=3$, any configuration with a repeated row or column cell index contributes zero, and the remaining ordered configurations give $B_3=6\det Q/41^3$. Since $\det Q=-4$, $B_3=-24/41^3$. Direct integration gives $\tau=172/1681$ and $\rho=10590/68921$, in agreement.
+\end{proof}
+
+In this example $\rho/\tau\approx1.5017>3/2$. Hutchinson and Lai (1990), as recorded in \cite{fn}, conjectured that $-1+\sqrt{1+3\tau}\le\rho\le\min(3\tau/2,\,2\tau-\tau^2)$ for stochastically increasing pairs; Fredricks and Nelsen record that the upper bound $3\tau/2$ fails in that class \cite{fn}. Proposition~\ref{prop:tp2} shows that it fails even for TP$_2$ densities, which form a smaller class, and Theorem~A(c) shows that order statistics satisfy the whole upper half of the conjecture.
+
+\section{Ranks at fixed distance from the two ends}\label{sec:opposite}
+This section finds how fast the signed functionals $B_m$ vanish when one rank stays near the bottom of the sample and the other near the top. The answer has a closed-form constant from Selberg's integral, and with $m=3$ it gives the rate at which $\rho_{1n}/\tau_{1n}$ approaches $3/2$.
+
+Fix integers $m\ge2$ and $a,b\ge1$, and let $n\to\infty$. We study $B_m^{(n)}(a,n-b+1)$, the pair formed by the $a$th smallest and the $b$th largest observation. Put $M=\binom m2$. For $\mathbf{s}=(s_1,\ldots,s_m)$ write $\Delta(\mathbf{s})=\prod_{h<k}(s_k-s_h)$ and $W_m=\{0<s_1<\cdots<s_m\}$, and define
+\[
+ J_m(a)=\frac{1}{\Gamma(a)^m}\int_{W_m}\Delta(\mathbf{s})\prod_{h=1}^m s_h^{a-1}e^{-s_h}\,d\mathbf{s}.
+\]
+The Laguerre form of Selberg's integral (NIST DLMF 5.14.5 with no inserted coordinate factors and Vandermonde exponent one \cite{nist}, divided by $m!$ for the chamber) gives
+\[
+ J_m(a)=\frac1{m!}\prod_{h=0}^{m-1}\frac{\Gamma(a+h/2)\,\Gamma(1+(h+1)/2)}{\Gamma(a)\,\Gamma(3/2)}.
+\]
+The duplication formula for the gamma function then gives $J_m(1)=2^{-M}\Phi_m$ with $\Phi_m=\prod_{r=0}^{m-1}r!$; for example $J_2(1)=1/2$ and $J_3(1)=1/4$.
+
+\begin{theorem}\label{thm:opposite}
+For fixed integers $m\ge2$ and $a,b\ge1$, as $n\to\infty$,
+\[
+ B_m^{(n)}(a,n-b+1)=\frac{m!\,J_m(a)J_m(b)}{\Phi_m}\,n^{-M}+O_{a,b,m}(n^{-M-1}).
+\]
+\end{theorem}
+
+\begin{proof}
+Use uniform order statistics and scale $s=nU_{(a)}$, $t=n(1-U_{(n-b+1)})$. Put $q=n-a-b$ and $\lambda_n=n!/(q!\,n^{a+b})=1+O(n^{-1})$. The joint density of $(s,t)$ is
+\[
+ g_n(s,t)=\frac{\lambda_n}{\Gamma(a)\Gamma(b)}s^{a-1}t^{b-1}\Bigl(1-\frac{s+t}{n}\Bigr)_+^q,\qquad s,t>0 .
+\]
+Since $t$ decreases as the upper order statistic increases, ordering both coordinate vectors in \eqref{det} gives
+\[
+ B_m^{(n)}(a,n-b+1)=(-1)^Mm!\int_{W_m\times W_m}\det[g_n(s_i,t_j)]_{i,j=1}^m\,d\mathbf{s}\,d\mathbf{t},
+\]
+where $(-1)^M$ is the sign of the order-reversing permutation. For large $n$ we have $q\ge n/2$, so each density is at most a constant times $s^{a-1}t^{b-1}e^{-(s+t)/2}$. Expanding the determinant by permutations shows that the part of the integral outside the box $\max(s_m,t_m)\le L_n=8(M+2)\log n$ is $O(n^{-M-1})$.
+
+In the box put $u_i=s_i/(1-s_i/n)$ and $v_j=t_j/(1-t_j/n)$. Each power splits exactly as
+\[
+ \Bigl(1-\frac{s_i+t_j}{n}\Bigr)^q=(1-s_i/n)^q(1-t_j/n)^q(1-u_i v_j/n^2)^q .
+\]
+Expand $(1-u_iv_j/n^2)^q=\sum_{r}\binom qr(-u_iv_j/n^2)^r$ and apply the Cauchy--Binet identity. The determinant $\det[(1-u_iv_j/n^2)^q]$ becomes a sum over index sets $0\le r_1<\cdots<r_m\le q$ of
+\[
+\prod_h(-1)^{r_h}\binom q{r_h}n^{-2r_h}\cdot\det[u_i^{r_h}]_{i,h}\det[v_j^{r_h}]_{j,h}.
+\]
+The unique set of smallest total degree $M$ is $\{0,\ldots,m-1\}$. It contributes
+\[
+ \frac{(-1)^M n^{-M}}{\Phi_m}(1+O(n^{-1}))\Delta(\mathbf{u})\Delta(\mathbf{v}).
+\]
+For the other sets let $U=\max_i u_i$ and $V=\max_j v_j$. Each determinant is at most $m!$ times the corresponding maximum raised to the power $\sum_hr_h$. Since $\binom qr\le n^r/r!$ and\[\sum_{r_1+\cdots+r_m=d}\ \prod_h\frac1{r_h!}=\frac{m^d}{d!},\]dropping the restrictions on the indices bounds the sum of the omitted terms by
+\[
+ (m!)^2\sum_{d\ge M+1}\frac{(mUV/n)^d}{d!}\le C_m n^{-M-1}(UV)^{M+1},
+\]
+because $mUV/n\le4mL_n^2/n\to0$. On the box $U\le2s_m$ and $V\le2t_m$, so after multiplication by the row and column factors this is an integrable exponential times a fixed polynomial, and the integrated remainder is $O(n^{-M-1})$.
+
+Finally $\Delta(\mathbf{u})=\Delta(\mathbf{s})\prod_i(1-s_i/n)^{-(m-1)}$, and similarly for $\mathbf v$. For $0\le s\le L_n$,
+\[
+ (1-s/n)^{q-m+1}=e^{-s}\{1+O_{a,b,m}((s+s^2)/n)\}.
+\]
+After integration against the Vandermonde and the gamma weights, the error is $O(n^{-1})$ relative to the main term, because all fixed polynomial moments are finite. Extending both leading integrals from the box to $W_m$ costs $O(n^{-M-1})$. The reversal sign cancels the sign of the leading term, which gives the stated positive constant.
+\end{proof}
+
+The next term has a simple closed form. Appendix~\ref{app:refined} gives the derivation.
+
+\begin{theorem}\label{thm:refined}
+Let $C_{m,a,b}$ be the constant in Theorem~\ref{thm:opposite}. Then
+\begin{equation}\label{eq:refined}
+ B_m^{(n)}(a,n-b+1)=C_{m,a,b}\, n^{-M}\left[1+\frac{m(m-1)(3a+3b+m-5)}{12n}+O_{a,b,m}(n^{-2})\right].
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:extremes}
+$3\tau_{1n}-2\rho_{1n}=\dfrac{3}{16n^3}\left(1+\dfrac2n+O(n^{-2})\right)$ and
+\[
+ \frac{\rho_{1n}}{\tau_{1n}}=\frac32-\frac{3}{16n^2}-\frac{9}{32n^3}+O(n^{-4}).
+\]
+\end{corollary}
+\begin{proof}
+Take $m=3$ and $a=b=1$ in Theorem~\ref{thm:refined}: $C_{3,1,1}=3!\,J_3(1)^2/\Phi_3=6\cdot\frac1{16}/2=3/16$ and the correction coefficient is $2$. Then use $\rho/\tau=3/2-G/(2\tau)$ and $\tau_{1n}=1/(2n-1)$ \cite{schmitz,agk}.
+\end{proof}
+
+\section{Monotonicity of the extreme-rank ratio}\label{sec:ratio}
+This section proves that $\rho_{1n}/\tau_{1n}$ increases strictly with $n$, which completes Theorem~A(d). The proof is a two-sided induction on an exact recurrence.
+
+Write $\rho_n=\rho_{1n}$, $\tau_n=\tau_{1n}$ and $h_n=(3\tau_n-2\rho_n)/\tau_n$, so that $\rho_n/\tau_n=(3-h_n)/2$. It suffices to show that $h_n$ decreases strictly. We use Sun's recurrence for the three-row strip counts $g_{3,n}$ \cite[Theorem~5]{sun}:
+\[
+ g_{3,n+1}=-g_{3,n}+\frac{7n+1}{n^2(n+1)^2}\binom{2n-2}{n-1}\binom{3n}{n-1},\qquad g_{3,1}=1 .
+\]
+By Theorem~B(a) (proved in Section~\ref{sec:strips}) and $\tau_n=1/(2n-1)$, we have $h_n=(2n-1)B_3^{(n)}(1,n)=b_n g_{3,n}$ with $b_n=6(2n-1)(n!)^3/(3n)!$. Multiplying Sun's recurrence by $b_{n+1}$ and simplifying the factorials gives
+\[
+ h_{n+1}=\alpha_n-\beta_nh_n,\qquad \alpha_n=\frac{7n+1}{e_n},\quad \beta_n=\frac{(2n+1)(n+1)^2}{3e_n},
+\]
+where $e_n=(2n-1)(3n+1)(3n+2)$.
+Chen derived an equivalent recurrence for the extreme pair \cite{chen}. Put
+\[
+ \kappa_n=\frac{\alpha_n}{1+\beta_n}=\frac{3(7n+1)}{\psi(n)},\qquad \psi(n)=56n^3+32n^2-11n-5,
+\]
+the fixed point of the map $h\mapsto\alpha_n-\beta_nh$.
+
+\begin{theorem}\label{thm:monotone}
+For every $n\ge2$, $\kappa_n<h_n<\kappa_{n-1}$. Consequently $h_{n+1}<h_n$, and $\rho_{1n}/\tau_{1n}$ increases strictly in $n$.
+\end{theorem}
+\begin{proof}
+At $n=2$ we have $\kappa_2=5/61<h_2=1/5<\kappa_1=1/3$. Suppose the claim holds at $n$. Since $\beta_n>0$ and $\kappa_n<h_n$, we get $h_{n+1}<\alpha_n-\beta_n\kappa_n=\kappa_n$. For the other bound, $h_n<\kappa_{n-1}$ gives $h_{n+1}>\alpha_n-\beta_n\kappa_{n-1}$, and direct subtraction gives
+\[
+ \alpha_n-\beta_n\kappa_{n-1}-\kappa_{n+1}=\frac{16\{n^4(2548n^2-1764n-6260)+1608n^3+2614n^2-141n-108\}}{e_n\,\psi(n-1)\,\psi(n+1)}.
+\]
+For $n\ge2$ the quadratic $2548n^2-1764n-6260$ is positive (it equals $404$ at $n=2$ and increases thereafter), the remaining cubic is positive, and $e_n$, $\psi(n\pm1)$ are positive. So $h_{n+1}>\kappa_{n+1}$, which closes the induction. Finally $h_{n+1}<\kappa_n<h_n$.
+\end{proof}
+
+\section{Truncated shifted strips}\label{sec:strips}
+This section connects the extreme pair to tableau enumeration and proves Theorem~B(a)--(c). It first defines the shapes, then proves the identification, the rational-diagonal theorem, the asymptotic expansion and an exact finite formula.
+
+\subsection{The shapes and the identification}
+For integers $m,n\ge2$, the truncated shifted strip has $m$ rows of $n$ cells, with row $h$ occupying columns $h,h+1,\ldots,h+n-1$ (Figure~\ref{fig:strip}). A standard tableau of this shape is a filling by $1,\ldots,mn$ that increases along each row from left to right and down each column. Let $g_{m,n}$ be the number of such tableaux. This is Sun's shape \cite[Proposition~1]{sun}. The OEIS sequences A181197, A181198 and A181199 \cite{oeis} list $g_{3,n}$, $g_{4,n}$ and $g_{5,n}$ for $n\ge2$; they start at $n=1$ with the value $1$, which we do not use (adding a constant term does not affect D-finiteness). Equivalently, $g_{m,n}$ counts $m\times n$ arrays of $1,\ldots,mn$ increasing along rows, columns and the downward antidiagonals.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=7mm,y=7mm]
+\foreach \r in {0,1,2}{\foreach \c in {0,1,2,3}{\draw (\c+\r,-\r) rectangle ++(1,1);}}
+\node at (0.5,0.5) {\small 1}; \node at (1.5,0.5) {\small 2}; \node at (2.5,0.5) {\small 4}; \node at (3.5,0.5) {\small 7};
+\node at (1.5,-0.5) {\small 3}; \node at (2.5,-0.5) {\small 5}; \node at (3.5,-0.5) {\small 8}; \node at (4.5,-0.5) {\small 10};
+\node at (2.5,-1.5) {\small 6}; \node at (3.5,-1.5) {\small 9}; \node at (4.5,-1.5) {\small 11}; \node at (5.5,-1.5) {\small 12};
+\end{tikzpicture}
+\caption{A standard tableau of the truncated shifted strip with $m=3$ rows of $n=4$ cells. Entries increase to the right and down.}\label{fig:strip}
+\end{figure}
+
+\begin{lemma}\label{lem:strip}
+For $m,n\ge2$, $g_{m,n}=\dfrac{(mn)!}{m!\,(n!)^m}\,B_m^{(n)}(1,n)=\dfrac{(mn)!}{m!\,(n!)^m}\,\Prob(E_m(1,n))$.
+\end{lemma}
+\begin{proof}
+Place $U_{h,r}$, the $r$th value of row $h$, in row $h$ and column $h+r-1$. Row increase is automatic, and the column conditions are $U_{h,r+1}<U_{h+1,r}$ for $1\le r<n$, $1\le h<m$. On $E_m(1,n)$ with row order $1,\ldots,m$ at every rank, interval disjointness at step $r$ says exactly $U_{h,r+1}<U_{h+1,r}$ for consecutive rows. Replacing values by their ranks in the pooled sample gives a bijection between such configurations and tableaux. The event $E_m(1,n)$ is the disjoint union of $m!$ such events, one for each common row order; these have equal probability by symmetry of the row labels, and all $(mn)!/(n!)^m$ pooled words are equally likely. Theorem~\ref{thm:event} gives the second equality.
+\end{proof}
+
+Sun had already expressed $g_{m,n}$ through nested uniform order statistics and identified the corresponding order polytope and its volume \cite[Section~1 and Proposition~1]{sun}. The new ingredient in Lemma~\ref{lem:strip} is the identification with the signed functional $B_m$, which is what links the count to rank correlation and, through the involution, to the event $E_m$.
+
+\subsection{A rational diagonal}
+A power series in one variable is \emph{D-finite} if it satisfies a linear differential equation with polynomial coefficients; equivalently its coefficients satisfy a linear recurrence with polynomial coefficients (they are \emph{P-recursive}). The \emph{complete diagonal} of $\sum c_{k_1\ldots k_m}x_1^{k_1}\cdots x_m^{k_m}$ is $\sum_k c_{k\ldots k}z^k$. Lipshitz proved that, over a field of characteristic zero, every diagonal of a D-finite power series in several variables is D-finite \cite[Theorem~1]{lip}; rational power series are D-finite, so in particular the complete diagonal of a rational power series is D-finite.
+
+\begin{theorem}\label{thm:diagonal}
+For each fixed $m\ge2$, $\sum_{n\ge2}g_{m,n}z^n$ is the complete diagonal of an explicit rational power series in $m$ variables over $\mathbb Q$. In particular $n\mapsto g_{m,n}$ is P-recursive.
+\end{theorem}
+
+\begin{proof}
+Encode a pooled order by its word of row labels, with $n$ occurrences of each letter in $\{1,\ldots,m\}$. By Lemma~\ref{lem:strip} and label symmetry, $g_{m,n}$ is the signed count of words whose first occurrences appear in the order $1,\ldots,m$, the sign being that of the order of last occurrences.
+
+For $n\ge2$ the first and last occurrences of each letter are distinct. A \emph{skeleton} $e$ records the relative order of the $2m$ markers $F_h$ (first occurrence of $h$) and $L_h$ (last occurrence), subject to $F_1<\cdots<F_m$ and $F_h<L_h$. Let $\epsilon(e)$ be the sign of the order in which the $L$ markers occur. After the first $t$ markers have been read, let $A_t(e)$ be the set of letters whose first marker has been read and whose last marker has not. Between markers $t$ and $t+1$ one may insert an arbitrary word in the letters of $A_t(e)$; such words have generating function $(1-\sum_{h\in A_t(e)}x_h)^{-1}$, where $x_h$ marks the letter $h$. Every word decomposes uniquely into markers and intervening words, so
+\[
+ R_m(\mathbf{x})=\Bigl(\prod_{h=1}^m x_h^2\Bigr)\sum_e \epsilon(e)\prod_{t=1}^{2m-1}\frac{1}{1-\sum_{h\in A_t(e)}x_h}
+\]
+satisfies $[x_1^n\cdots x_m^n]R_m=g_{m,n}$ for every $n\ge2$. All denominators have constant term one, so $R_m$ is a rational power series, and Lipshitz's theorem gives D-finiteness, which is equivalent to P-recursiveness of the coefficients.
+\end{proof}
+
+Kauers and Koutschan list A181198 and A181199 as open even for D-finiteness \cite[Table~1]{kk}; Theorem~\ref{thm:diagonal} settles that status. The specific recurrences of orders two and three that they conjecture remain unproved here. In the other direction, with row length fixed and the number of rows varying, constant-coefficient recurrences for shifted strips were proved earlier (by Sun among others), and Chan generalises and strengthens them to periodic shapes \cite{sun,chan}. Dal Zovo identifies the same strips with empty-to-empty transition sequences of the open totally asymmetric simple exclusion process \cite{dal}; Theorem~\ref{thm:diagonal} thus counts such sequences with a fixed number of particles traversing the lattice as the lattice length varies.
+
+\subsection{Asymptotics}
+Combining Lemma~\ref{lem:strip} with Theorems~\ref{thm:opposite} and~\ref{thm:refined} at $a=b=1$ gives the growth of $g_{m,n}$.
+
+\begin{theorem}\label{thm:stripasym}
+For each fixed $m\ge2$,
+\[
+ g_{m,n}=K_m\,m^{mn}n^{-(m^2-1)/2}\left[1+\frac{(m^2-1)^2}{12m\,n}+O_m(n^{-2})\right],
+\]
+where
+\[
+ K_m=\frac{\sqrt m\,J_m(1)^2}{(2\pi)^{(m-1)/2}\Phi_m}=\frac{\sqrt m\,\Phi_m}{(2\pi)^{(m-1)/2}4^M}.
+\]
+\end{theorem}
+\begin{proof}
+At $a=b=1$ the coefficient in \eqref{eq:refined} is $m(m-1)(m+1)/12$, and $C_{m,1,1}=m!\,J_m(1)^2/\Phi_m$. Stirling's formula gives
+\[
+ \frac{(mn)!}{(n!)^m}=\frac{m^{mn+1/2}}{(2\pi n)^{(m-1)/2}}\left[1+\frac{1-m^2}{12m\,n}+O(n^{-2})\right].
+\]
+Multiplying these expansions and using $m(m^2-1)/12+(1-m^2)/(12m)=(m^2-1)^2/(12m)$ proves the claim; the second expression for $K_m$ uses $J_m(1)=2^{-M}\Phi_m$.
+\end{proof}
+
+For $m=3$ this gives $g_{3,n}\sim3^{3n+1/2}/(64\pi n^4)$, Kot\v{e}\v{s}ovec's formula in A181197. For $m=4$ it gives
+\[
+g_{4,n}\sim\frac{3\sqrt2}{2^{11}\pi^{3/2}}\frac{4^{4n}}{n^{15/2}},
+\]
+and for $m=5$ it proves Kot\v{e}\v{s}ovec's conjecture in A181199,
+\[
+ g_{5,n}\sim \frac{9\sqrt5}{2^{17}\pi^2}\frac{5^{5n}}{n^{12}}.
+\]
+The relative corrections are $16/(9n)$, $75/(16n)$ and $48/(5n)$ for $m=3,4,5$.
+
+The rectangle gives a cleaner comparison. The ordinary $m\times n$ rectangle has $f^{(n^m)}=(mn)!\prod_{r=0}^{m-1}r!/(n+r)!$ standard tableaux by the hook-length formula. Lemma~\ref{lem:strip} and \eqref{eq:refined} give
+\[
+ \frac{g_{m,n}}{f^{(n^m)}}=4^{-M}\left[1+\frac{m(m^2-1)}{4n}+O_m(n^{-2})\right].
+\]
+Thus asymptotically a fraction $4^{-M}$ of rectangular tableaux also increase along every downward antidiagonal.
+
+\subsection{An exact finite sum}
+The following formula computes $B_m^{(n)}(1,n)$, and hence $g_{m,n}$, with $O_m(n^{\lfloor m/2\rfloor})$ rational arithmetic operations; the rational numbers involved grow with $n$. Define
+\[
+ c_0=1,\qquad c_r=2(-1)^r\binom{2n-2}{n-1+r}\Big/\binom{2n-2}{n-1}\quad(1\le r<n).
+\]
+Take the perfect matchings $P$ of $\{1,\ldots,m\}$ if $m$ is even, and of $\{1,\ldots,m+1\}$ (with a dummy vertex $m+1$) if $m$ is odd. In each matching let $P_0$ consist of the pairs with two real vertices, written $(i,j)$ with $i<j$, and let $\epsilon_P$ be $(-1)$ to the number of crossing pairs in the full matching.
+
+\begin{proposition}\label{prop:pfaffian}
+\[
+ B_m^{(n)}(1,n)=\sum_{P}\epsilon_P\sum_{(r_e)\in\{0,\ldots,n-1\}^{P_0}}\prod_{e\in P_0}c_{r_e}\prod_{\ell=1}^{m-1}\frac{n\ell}{n\ell+\sum_{e=(i,j)\in P_0:\ i\le\ell<j}r_e}.
+\]
+\end{proposition}
+\begin{proof}
+Order the $m$ row maxima as $y_1<\cdots<y_m$. Conditional on their values, the corresponding row minima are independent with $X_i=y_iA_i$, where the $A_i$ are independent $\operatorname{Beta}(1,n-1)$ variables. The sign of the permutation ordering $X_1,\ldots,X_m$ equals the Pfaffian of the skew matrix with upper entries $\sgn(X_j-X_i)$, with a final column of ones adjoined when $m$ is odd: both sides alternate when the $X_i$ are permuted, and both equal one when the $X_i$ increase (expand the Pfaffian along its first row). Each pair of a matching uses distinct rows, so the conditional mean of each Pfaffian term factorises into expected pair signs. For $i<j$ that mean, at $z=y_i/y_j$, is
+\[
+ 2\,\E(1-z A_i)^{n-1}-1=\sum_{r=0}^{n-1}c_r z^r.
+\]
+The variables $y_\ell^n$ are uniform order statistics, so the consecutive ratios are independent with $y_\ell/y_{\ell+1}\sim\operatorname{Beta}(n\ell,1)$; this follows from the triangular change of variables from ordered coordinates to successive ratios and the maximum. Expanding the conditional mean in powers of these ratios and using $\E[R^k]=n\ell/(n\ell+k)$ for $R\sim\operatorname{Beta}(n\ell,1)$ proves the formula. Each matching has $\lfloor m/2\rfloor$ real pairs, hence that many free indices.
+\end{proof}
+
+\section{Rows with arbitrary fixed offsets}\label{sec:offsets}
+This section proves Theorem~B(d): the rational-diagonal structure and the $n^{-M}$ decay survive when the rows start at arbitrary fixed offsets. The proofs isolate a fixed boundary poset at each end of the shape and treat the long middle part by the determinant method of Section~\ref{sec:opposite}.
+
+Fix $m$ and integers $o_1\le\cdots\le o_m$. Row $a$ consists of the cells in columns $o_a+1,\ldots,o_a+n$. Let $f_{\mathbf o}(n)$ be the number of fillings by $1,\ldots,mn$ that increase to the right and down. Successive offsets $o_a=a-1$ give the shifted strip, and equal offsets give the rectangle.
+
+\begin{theorem}\label{thm:offdiag}
+For each offset vector, $\sum_{n\ge1} f_{\mathbf o}(n)z^n$ is the complete diagonal of a rational power series in $m$ variables. In particular $f_{\mathbf o}(n)$ is P-recursive in $n$.
+\end{theorem}
+\begin{proof}
+Translate the offsets so that $d_a=o_a-(a-1)$ has minimum zero, and put $\delta=\max_ad_a$. Index the cells of row $a$ by $t=k+d_a$, where $k=1,\ldots,n$ is the position within the row; we call $t$ the \emph{layer}. A horizontal comparison joins $(a,t)$ to $(a,t+1)$, and a vertical comparison joins $(a,t+1)$ to $(a+1,t)$ whenever both cells exist. Both the starting and the ending columns are nondecreasing in $a$, so the rows containing any given column form an interval, and these comparisons generate all the required inequalities.
+
+Take $n\ge\delta+3$. Every row then contains every layer $\delta+1\le t\le n$. Mark all cells in layers $t\le\delta+1$ or $t\ge n$; this includes the two full end layers, whose values we denote $\boldsymbol\xi=(\xi_1,\ldots,\xi_m)$ (layer $\delta+1$) and $\boldsymbol\eta=(\eta_1,\ldots,\eta_m)$ (layer $n$). Each row has $\delta+2$ marked cells and $N=n-\delta-2$ unmarked ones. Within each end, keep all comparisons between marked cells and require $\xi_1<\cdots<\xi_m$ and $\eta_1<\cdots<\eta_m$; these orders follow by interlacing with the adjacent full layer. After indexing the right-hand cells by $t-n$, the marked boundary poset does not depend on $n$. All comparisons involving unmarked cells join consecutive full layers.
+
+Assign a real value in $(0,1)$ to each cell. The volume of the valid assignments is $f_{\mathbf o}(n)/(mn)!$, by partitioning the cube into chambers of total orders. Between two increasing full layers $\mathbf x,\mathbf y$, the step determinant $\det[\mathbf1_{x_i<y_j}]$ is the indicator of $x_1<y_1<x_2<y_2<\cdots<x_m<y_m$, which is the vertical constraint. Repeated integration over the ordered intermediate layers, using the integral Cauchy--Binet identity, leaves
+\[
+ \det\!\left[\frac{(\eta_j-\xi_i)_+^N}{N!}\right]_{i,j=1}^m ,
+\]
+since the scalar convolution counts the volume of an increasing chain of $N$ intermediate values.
+
+Expand this determinant over permutations $\sigma$. For each linear extension $e$ of the marked boundary poset in which $\xi_i$ precedes $\eta_{\sigma(i)}$ for all $i$, consider the gaps between successive markers, and let $A_g(e,\sigma)$ be the set of indices $i$ whose two endpoints $\xi_i,\eta_{\sigma(i)}$ enclose gap $g$. The term of sign $\sgn(\sigma)$ inserts, for each $i$, a chain of $N$ values labelled $i$ between these endpoints, and a word in the labels $A_g(e,\sigma)$ records their interleaving in gap $g$. Every resulting total order has volume $1/(mn)!$. Hence $f_{\mathbf o}(n)$ is the coefficient of $x_1^N\cdots x_m^N$ in the fixed rational series
+\[
+ \sum_{\sigma}\sgn(\sigma)\sum_{e}\prod_g \Bigl(1-\sum_{i\in A_g(e,\sigma)}x_i\Bigr)^{-1}.
+\]
+Multiplying by $(x_1\cdots x_m)^{\delta+2}$ shifts the diagonal index from $N$ to $n$, and a polynomial in $x_1\cdots x_m$ supplies the finitely many initial coefficients. Lipshitz's diagonal theorem \cite[Theorem~1]{lip} completes the proof.
+\end{proof}
+
+The same boundary description gives the leading constant. On the left, let $\mathcal C_L$ be the cone of positive real values $y$ at all left markers that respect their comparisons, including the increasing order of the end layer, and write $\mathbf s=(s_1,\ldots,s_m)$ for the values on the end layer. On the right, let $\mathcal C_R$ be the analogous cone with all comparisons reversed, with end-layer values $\mathbf t=(t_1,\ldots,t_m)$, which now decrease. Both cones are independent of $n$. With $dy$ denoting Lebesgue measure on all coordinates of the cone, set
+\[
+ A_L=\int_{\mathcal C_L}e^{-\sum s_i}|\Delta(\mathbf s)|\,dy,\qquad A_R=\int_{\mathcal C_R}e^{-\sum t_i}|\Delta(\mathbf t)|\,dy.
+\]
+
+\begin{theorem}\label{thm:offasym}
+For fixed offsets,
+\[
+ \frac{(n!)^m}{(mn)!}\,f_{\mathbf o}(n)=\frac{A_LA_R}{\Phi_m}\,n^{-M}+O_{\mathbf o,m}(n^{-M-1}).
+\]
+Both $A_L$ and $A_R$ are positive rational numbers computable by finite sums.
+\end{theorem}
+\begin{proof}
+Set $\gamma=\delta+2$, so $N=n-\gamma$. In the boundary integral scale each left coordinate $x$ to $nx$ and each right coordinate $x$ to $n(1-x)$. The $m\gamma$ markers contribute a Jacobian $n^{-m\gamma}$. After multiplication by $(n!)^m$, the factorials from the scalar convolutions give the prefactor
+\[
+  n^{-m\gamma}\left(\frac{n!}{N!}\right)^m=\Bigl[\prod_{j=0}^{\gamma-1}(1-j/n)\Bigr]^m=1+O(n^{-1}).
+\]
+The remaining kernel matrix has entries $(1-(s_i+t_j)/n)_+^N$. On the logarithmic box of Section~\ref{sec:opposite}, apply its Cauchy--Binet expansion with $q=N$. The leading term is $n^{-M}e^{-\sum(s_i+t_i)}|\Delta(\mathbf s)\Delta(\mathbf t)|/\Phi_m$, the decreasing order of $\mathbf t$ absorbing the sign $(-1)^M$. The error bounds of that proof give an integrated error $O(n^{-M-1})$ here as well: every other left marker is at most its own row's end-layer value, and the same holds after reflection on the right, so given the end layers each boundary fibre has volume at most a fixed polynomial in their maxima. Multiplying the exponential estimates inside and outside the box by these polynomial bounds preserves the order of the error. Extending the leading integrals to the full cones gives the product $A_LA_R$.
+
+For rationality, split each cone by the total order of its markers and integrate in successive positive gaps from zero within each sector. Every marker lies at or below an end-layer value, so every gap enters the exponential with a positive integer rate. The absolute Vandermonde becomes a polynomial in the gaps with integer coefficients, and each monomial integrates by $\int_0^\infty x^j e^{-rx}dx=j!/r^{j+1}$. Both cones have a sector with nonempty interior, coming from any valid filling, and the Vandermonde does not vanish there, so $A_L,A_R>0$.
+\end{proof}
+
+Three examples check the formula. For successive offsets the only markers are the end layers and $A_L=A_R=J_m(1)$, recovering Theorem~\ref{thm:stripasym}. For equal offsets the hook-length formula gives $A_LA_R=\Phi_m^2$. For two rows with offsets $(0,h)$ and $n>h$, the first $h$ cells of the top row precede everything else and the last $h$ cells of the bottom row follow everything else; deleting them leaves a $2\times(n-h)$ rectangle, so $f_{(0,h)}(n)=\binom{2(n-h)}{n-h}/(n-h+1)$ and $A_LA_R=4^{-h}$. An asymmetric example: offsets $(0,1,3)$ have $A_L=7/72$ and $A_R=1/12$ by the finite gap integrals, so the coefficient of $n^{-3}$ is $7/1728$.
+
+\section{Computational checks}\label{sec:checks}
+This section lists the computer checks that accompany the proofs. They test finitely many instances; the theorems rest on the proofs. All programs are in the accompanying code directory, use exact integer or rational arithmetic unless stated, and exit with an error if any check fails.
+
+\begin{center}
+\begin{tabular}{p{0.52\linewidth}p{0.4\linewidth}}
+\toprule
+Claim & Program and scope\\
+\midrule
+Theorem~\ref{thm:event}: mean sign equals event probability, all rank pairs & \texttt{verify.py}: literal pooled-word enumeration for small $(n,m)$; two independent path recursions for $m=2,3,4,5$ up to $n=12,9,6,4$\\
+$\tau,\rho,G$ for the extremes $n\le12$ and all pairs at $n=6$ (Table~\ref{tab:values}) & \texttt{verify.py}: integrals of beta moments and two-row ordering probabilities\\
+Theorem~\ref{thm:refined}, Section~\ref{sec:ratio} algebra & \texttt{asymptotic\_checks.py}: symbolic coefficient identity, Sun and Chen recurrences, induction numerator; exact probabilities for four $(m,a,b)$ up to $n=320$\\
+Proposition~\ref{prop:pfaffian}; $g_{4,50}$, $g_{5,50}$ & \texttt{strip\_counts.py}\\
+Theorems~\ref{thm:offdiag}, \ref{thm:offasym} & \texttt{fixedshift\_checks.py} (direct counts against the signed expansion, ten offset vectors, three widths each); \texttt{boundary\_constants.py} (exact $A_L,A_R$ for ten offset vectors)\\
+Remark~\ref{rem:fn}, Proposition~\ref{prop:tp2}, Theorem~\ref{thm:stripasym}, rectangle ratio, Kauers--Koutschan conjectures & \texttt{extension\_checks.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $\tau_{1n}$ & $\rho_{1n}$ & $3\tau_{1n}-2\rho_{1n}$\\
+\midrule
+2 & $1/3$ & $7/15$ & $1/15$\\
+3 & $1/5$ & $41/140$ & $1/70$\\
+4 & $1/7$ & $1223/5775$ & $29/5775$\\
+5 & $1/9$ & $10438/63063$ & $145/63063$\\
+6 & $1/11$ & $194039/1429428$ & $883/714714$\\
+\bottomrule
+\end{tabular}
+\caption{Exact concordance values for the sample minimum and maximum. At $n=6$ the smallest gap among all fifteen rank pairs is $883/714714$, attained only at $(1,6)$.}\label{tab:values}
+\end{table}
+
+The program \texttt{extension\_checks.py} verifies the following. Sylvester's identity used in Remark~\ref{rem:fn} holds on 200 random integer matrices. The bordered $3\times3$ minors of the order-statistic distribution function are nonnegative at all 2646 exact evaluations on a rational grid for six rank pairs. The grid example of Proposition~\ref{prop:tp2} has the stated minors, determinant, $\tau$, $\rho$ and $B_3=-24/41^3$. The rectangle ratio $n(4^Mg_{m,n}/f^{(n^m)}-1)$ approaches $m(m^2-1)/4$ for $m=3,4,5$ with the error roughly halving each time $n$ doubles from 25 to 200. For Theorem~\ref{thm:stripasym}, the quantity $n(g_{m,n}/\text{leading term}-1)$ at $n=50,100,200$ (computed to 60 digits and Richardson-extrapolated) is within 0.2\% of $(m^2-1)^2/(12m)$ for $m=3,4,5$. Finally, the exact counts satisfy the recurrence conjectured by Kauers and Koutschan for A181198 for $1\le n\le40$, their conjectured closed form for A181198 for $2\le n\le40$, and their conjectured order-three recurrence for A181199 for $1\le n\le30$. This is evidence, not a proof, of those conjectures.
+
+\section{Open problems}\label{sec:open}
+This section lists questions that the methods here leave open.
+\begin{enumerate}
+\item \emph{Certified recurrences.} Proposition~\ref{prop:pfaffian} expresses $g_{4,n}$ and $g_{5,n}$ as finite double sums of hypergeometric terms. Creative telescoping on these sums should certify the conjectured recurrences of Kauers and Koutschan for A181198 and A181199, and with them their conjectured closed form for A181198.
+\item \emph{The other Hutchinson--Lai bound.} Do order statistics satisfy the lower bound $\rho\ge-1+\sqrt{1+3\tau}$? Lemma~\ref{lem:bounds} gives the weaker $\rho\ge(3\tau-\tau^{3/2})/2$.
+\item \emph{Uniformity.} The remainders in Theorems~\ref{thm:opposite}, \ref{thm:refined}, \ref{thm:stripasym} and~\ref{thm:offasym} are for fixed $m$, $a$, $b$ and offsets. Uniform asymptotics as $m$ grows would connect with Laguerre-ensemble asymptotics.
+\item \emph{Higher functionals.} Theorem~\ref{thm:event} shows $B_m^{(n)}(i,j)>0$ with strict nesting for every $m$. It would be interesting to know which other dependence orderings these signed functionals detect, and whether the identity extends to order statistics of non-identically distributed samples.
+\end{enumerate}
+
+\appendix
+\section{Proof of Theorem~\ref{thm:refined}}\label{app:refined}
+This appendix derives the coefficient of $1/n$ in \eqref{eq:refined} by collecting the first-order corrections in the proof of Theorem~\ref{thm:opposite}. Write $\ell=a+b$, so $q=n-\ell$.
+
+\emph{Moments.} Normalise the integrand of $J_m(a)$ to a probability density on $W_m$ and let $S_a$ be the mean of $\sum_is_i$. Replacing $e^{-s}$ by $e^{-\lambda s}$ multiplies the integral by $\lambda^{-(ma+M)}$, so differentiating at $\lambda=1$ gives $S_a=ma+M$. For the second moment, integrate $\sum_i\partial_{s_i}(s_i^2\,\varphi)$ over $W_m$, where $\varphi$ is the unnormalised integrand. The boundary terms vanish (on the walls $s_i=s_j$ the Vandermonde vanishes, at zero the factor $s_i^2$ vanishes, and at infinity the exponential decays). Since $\partial_{s_i}\ln\varphi=\sum_{j\ne i}(s_i-s_j)^{-1}+(a-1)/s_i-1$ and $\sum_{i\ne j}s_i^2/(s_i-s_j)=\sum_{i<j}(s_i+s_j)=(m-1)\sum_is_i$, this gives $0=(a+m)\E\sum_is_i-\E\sum_is_i^2$, that is $\E\sum_is_i^2=(a+m)S_a$.
+
+\emph{Contributions.} The relative correction of order $1/n$ is the sum of six terms.
+\begin{enumerate}
+\item The normaliser: $\lambda_n=\prod_{k=0}^{\ell-1}(1-k/n)=1-\ell(\ell-1)/(2n)+O(n^{-2})$, so $\lambda_n^m$ contributes $-m\ell(\ell-1)/2$.
+\item The binomial coefficients of the leading index set: $\binom qr=\frac{q^r}{r!}\prod_{k<r}(1-k/q)$ and $q^r=n^r(1-\ell/n)^r$. Over $r=0,\ldots,m-1$ the factors $(1-\ell/n)^r$ contribute $-\ell M$ and the products contribute $-\sum_{r<m}\binom r2=-\binom m3$.
+\item The one-variable weights: on the box, $(1-s/n)^{q-m+1}=e^{-s}\bigl[1+\bigl((\ell+m-1)s-s^2/2\bigr)/n+O((1+s)^4n^{-2})\bigr]$. Summing over $i$ and averaging gives $(\ell+m-1)S_a-(a+m)S_a/2$, and similarly $(\ell+m-1)S_b-(b+m)S_b/2$ for the $\mathbf t$ variables.
+\item The next index set: the unique set of total degree $M+1$ is $\{0,\ldots,m-2,m\}$. Its alternant is $\Delta(\mathbf u)\sum_iu_i$, by comparing the coefficient of $z^{m-1}$ in $\prod_i(z-u_i)$ after a column operation. The ratio of its scalar factor to the leading one is $-\binom qm\big/\bigl(\binom q{m-1}n^2\bigr)=-(q-m+1)/(mn^2)=-1/(mn)+O(n^{-2})$. Since $u_i=s_i+O(s_i^2/n)$, the two alternant factors average to $S_aS_b$, giving $-S_aS_b/m$.
+\end{enumerate}
+Adding these,
+\[
+\begin{aligned}
+&-\frac{m\ell(\ell-1)}2-\ell M-\binom m3+(\ell+m-1)(S_a+S_b)\\
+&\qquad-\frac{(a+m)S_a+(b+m)S_b}{2}-\frac{S_aS_b}{m}=\frac{m(m-1)(3a+3b+m-5)}{12},
+\end{aligned}
+\]
+after substituting $S_a=ma+M$, $S_b=mb+M$ and $\ell=a+b$; this polynomial identity is checked symbolically by \texttt{asymptotic\_checks.py}. As a check, $m=2$ and $a=b=1$ give $1/2$, matching $\tau_{1n}=1/(2n-1)=\frac1{2n}(1+\frac1{2n}+\cdots)$.
+
+\emph{Remainder.} On the box $\max(s_m,t_m)\le L_n$ the Taylor remainders in items 1--3 are $O(n^{-2})$ times an exponential weight and a fixed polynomial, uniformly. The bound for omitted index sets in the proof of Theorem~\ref{thm:opposite} applies from total degree $M+2$ onwards and gives $O(n^{-M-2})$. With $L_n=8(M+2)\log n$ the exterior of the box contributes $O(n^{-M-2})$. These give the remainder in \eqref{eq:refined}.
+
+\section*{Use of AI tools}
+This manuscript, its proofs and its programs were prepared with substantial assistance from AI systems. The proofs were checked by independent AI-assisted reviews and by the computations listed in Section~\ref{sec:checks}. No external peer review has taken place.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{agk} Av\'erous, J., Genest, C., \& Kochar, S. C. (2005). On the dependence structure of order statistics. \emph{Journal of Multivariate Analysis, 94}(1), 159--171. \url{https://doi.org/10.1016/j.jmva.2004.03.004}
+\bibitem{chan} Chan, B. T. (2023). Periodic $P$-partitions. \emph{European Journal of Combinatorics, 107}, 103599. \url{https://doi.org/10.1016/j.ejc.2022.103599} (arXiv:1803.05594)
+\bibitem{slides} Chen, Y.-P. (2005, November 17). \emph{Does the inequality $3\tau_{i,j}\ge2\rho_{i,j}$ hold for order statistics?} [Seminar slides]. Statistical Seminars on Copulas, Portland State University. \url{https://web.pdx.edu/~fountair/seminar/Nov17Chen.pdf}
+\bibitem{chen} Chen, Y.-P. (2007). A note on the relationship between Spearman's $\rho$ and Kendall's $\tau$ for extreme order statistics. \emph{Journal of Statistical Planning and Inference, 137}(7), 2165--2171. \url{https://doi.org/10.1016/j.jspi.2006.07.003}
+\bibitem{daniels} Daniels, H. E. (1950). Rank correlation and population models. \emph{Journal of the Royal Statistical Society, Series B, 12}(2), 171--181. \url{https://doi.org/10.1111/j.2517-6161.1950.tb00054.x}
+\bibitem{dal} Dal Zovo, L. V. (2026). \emph{On certain combinatorial expressions of TASEP transition probabilities} [Preprint]. arXiv:2605.29520. \url{https://arxiv.org/abs/2605.29520}
+\bibitem{fn} Fredricks, G. A., \& Nelsen, R. B. (2007). On the relationship between Spearman's rho and Kendall's tau for pairs of continuous random variables. \emph{Journal of Statistical Planning and Inference, 137}(7), 2143--2150. \url{https://doi.org/10.1016/j.jspi.2006.06.045}
+\bibitem{oeis} Hardin, R. H. (2010). Sequences A181197, A181198 and A181199, with later contributions by A. P. Heinz, C. Koutschan and V. Kot\v{e}\v{s}ovec. \emph{The On-Line Encyclopedia of Integer Sequences}. \url{https://oeis.org/A181197}, \url{https://oeis.org/A181198}, \url{https://oeis.org/A181199}
+\bibitem{km} Karlin, S., \& McGregor, J. (1959). Coincidence probabilities. \emph{Pacific Journal of Mathematics, 9}(4), 1141--1164. \url{https://msp.org/pjm/1959/9-4/pjm-v9-n4-p13-s.pdf}
+\bibitem{kk} Kauers, M., \& Koutschan, C. (2023). Some D-finite and some possibly D-finite sequences in the OEIS. \emph{Journal of Integer Sequences, 26}, Article 23.4.5. \url{https://cs.uwaterloo.ca/journals/JIS/VOL26/Koutschan/kout4.pdf}
+\bibitem{lili} Li, X., \& Li, Z. (2007). Proof of a conjecture on Spearman's $\rho$ and Kendall's $\tau$ for sample minimum and maximum. \emph{Journal of Statistical Planning and Inference, 137}(1), 359--361. \url{https://doi.org/10.1016/j.jspi.2005.08.048}
+\bibitem{lip} Lipshitz, L. (1988). The diagonal of a D-finite power series is D-finite. \emph{Journal of Algebra, 113}(2), 373--378. \url{https://doi.org/10.1016/0021-8693(88)90166-4}
+\bibitem{nist} National Institute of Standards and Technology. Multidimensional integrals, Eq. 5.14.5. \emph{NIST Digital Library of Mathematical Functions}. \url{https://dlmf.nist.gov/5.14.E5}
+\bibitem{schmitz} Schmitz, V. (2004). Revealing the dependence structure between $X_{(1)}$ and $X_{(n)}$. \emph{Journal of Statistical Planning and Inference, 123}(1), 41--47. \url{https://doi.org/10.1016/S0378-3758(03)00143-5}
+\bibitem{sun} Sun, P. (2017). Enumeration of standard Young tableaux of shifted strips with constant width. \emph{Electronic Journal of Combinatorics, 24}(2), P2.41. \url{https://doi.org/10.37236/6466}
+\end{thebibliography}
+\end{document}
